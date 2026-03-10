@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Engineer Roadmap — 12 Months</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #06080f;
+    --surface: #0c0f1a;
+    --border: #1a1f2e;
+    --text: #e2e8f0;
+    --muted: #475569;
+    --faint: #0f1320;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── Animated grid bg ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── Top glow ─── */
+  .top-glow {
+    position: fixed; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .wrap { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ─── Header ─── */
+  header {
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.25);
+    color: #00d4ff; font-size: 10px; letter-spacing: 3px;
+    padding: 4px 12px; border-radius: 4px; text-transform: uppercase; margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, #fff 0%, #00d4ff 55%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  .subtitle {
+    color: var(--muted); font-size: 13px; letter-spacing: 0.5px;
+  }
+  .subtitle span { color: #64748b; }
+
+  /* ─── Tabs ─── */
+  .tabs {
+    display: flex; gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 36px;
+  }
+  .tab {
+    background: none; border: none; cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.5px;
+    color: var(--muted);
+    padding: 12px 20px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .tab:hover { color: #94a3b8; }
+  .tab.active { color: #00d4ff; border-bottom-color: #00d4ff; }
+
+  /* ─── Panel ─── */
+  .panel { display: none; animation: fadeIn 0.3s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ─── Progress bar ─── */
+  .progress-bar { display: flex; gap: 4px; height: 5px; margin-bottom: 36px; }
+  .prog-seg {
+    flex: 1; height: 100%; border-radius: 3px;
+    background: rgba(255,255,255,0.06);
+    transition: background 0.3s;
+  }
+
+  /* ─── Phase cards ─── */
+  .phase-card {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    margin-bottom: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .phase-card:hover { border-color: #2d3748; }
+  .phase-card.open { box-shadow: 0 0 40px rgba(0,0,0,0.4); }
+
+  .phase-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 24px;
+  }
+  .phase-icon {
+    width: 46px; height: 46px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .phase-meta { flex: 1; }
+  .phase-tag {
+    display: inline-block; font-size: 10px; letter-spacing: 2.5px;
+    padding: 2px 9px; border-radius: 4px; margin-bottom: 5px;
+  }
+  .phase-title {
+    font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700;
+    color: #f1f5f9; display: inline; margin-right: 10px;
+  }
+  .phase-sub { font-size: 12px; color: #64748b; }
+  .phase-chevron {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1px solid #2d3748;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: var(--muted);
+    transition: transform 0.3s, border-color 0.3s, color 0.3s;
+    flex-shrink: 0;
+  }
+  .phase-card.open .phase-chevron { transform: rotate(180deg); }
+
+  .phase-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .phase-card.open .phase-body { display: block; }
+
+  .phase-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px;
+  }
+  @media (max-width: 600px) { .phase-grid { grid-template-columns: 1fr; } }
+
+  .section-label {
+    font-size: 10px; letter-spacing: 2.5px; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+
+  .topic-item { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+  .topic-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+  .topic-name { font-size: 12px; color: #e2e8f0; font-weight: 500; margin-bottom: 2px; }
+  .topic-detail { font-size: 11px; color: #64748b; line-height: 1.4; }
+
+  .sched-pill {
+    border-radius: 7px; padding: 8px 12px;
+    font-size: 11px; color: #cbd5e1; line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .sched-sublabel { font-size: 10px; letter-spacing: 1.5px; margin-bottom: 7px; margin-top: 12px; }
+
+  .milestone-box {
+    border-radius: 9px; padding: 12px 14px; margin-top: 4px;
+  }
+  .milestone-label { font-size: 9px; letter-spacing: 2px; margin-bottom: 5px; }
+  .milestone-text { font-size: 12px; color: #e2e8f0; line-height: 1.5; }
+
+  /* ─── Weekly schedule tab ─── */
+  .week-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 36px;
+  }
+  @media (max-width: 600px) { .week-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .day-card {
+    border-radius: 10px; padding: 14px 10px; text-align: center;
+    border: 1px solid var(--border); background: var(--surface);
+  }
+  .day-name { font-size: 15px; font-weight: 700; margin-bottom: 8px; font-family: 'Syne', sans-serif; }
+  .day-focus { font-size: 10px; color: #64748b; margin-bottom: 8px; line-height: 1.4; }
+  .day-hrs {
+    font-size: 10px; padding: 3px 6px; border-radius: 4px; display: inline-block;
+  }
+
+  .month-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 600px) { .month-grid { grid-template-columns: 1fr 1fr; } }
+
+  .month-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px;
+  }
+  .month-title { font-size: 12px; color: #00d4ff; margin-bottom: 10px; font-weight: 600; }
+  .month-row {
+    display: flex; justify-content: space-between; margin-bottom: 5px;
+    font-size: 11px;
+  }
+  .month-row .k { color: var(--muted); }
+  .month-row .v { color: #94a3b8; }
+  .month-divider { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .month-total { font-size: 13px; font-weight: 700; color: #e2e8f0; }
+  .month-tag { font-size: 10px; color: var(--muted); background: var(--border); padding: 2px 7px; border-radius: 4px; }
+
+  .tips-box {
+    margin-top: 24px;
+    background: linear-gradient(135deg, rgba(0,212,255,0.04) 0%, rgba(167,139,250,0.04) 100%);
+    border: 1px solid rgba(0,212,255,0.18); border-radius: 12px; padding: 22px;
+  }
+  .tips-label { font-size: 10px; color: #00d4ff; letter-spacing: 2.5px; margin-bottom: 14px; }
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 500px) { .tips-grid { grid-template-columns: 1fr; } }
+  .tip-item { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; color: #94a3b8; line-height: 1.5; }
+  .tip-arrow { color: #00d4ff; flex-shrink: 0; margin-top: 1px; }
+
+  /* ─── Resources tab ─── */
+  .res-phase { margin-bottom: 24px; }
+  .res-phase-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 700; font-family: 'Syne', sans-serif;
+    margin-bottom: 12px; padding-left: 4px;
+  }
+  .res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-left: 26px; }
+  @media (max-width: 500px) { .res-grid { grid-template-columns: 1fr 1fr; } }
+  .res-pill {
+    border-radius: 8px; padding: 10px 14px; font-size: 11px; color: #cbd5e1; line-height: 1.4;
+  }
+
+  .portfolio-box {
+    margin-top: 24px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px;
+  }
+  .portfolio-label { font-size: 10px; color: #fbbf24; letter-spacing: 2.5px; margin-bottom: 14px; }
+  .portfolio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 500px) { .portfolio-grid { grid-template-columns: 1fr; } }
+  .portfolio-item {
+    display: flex; gap: 10px; align-items: center;
+    background: rgba(251,191,36,0.04); border: 1px solid rgba(251,191,36,0.14);
+    border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #cbd5e1;
+  }
+  .portfolio-diamond { color: #fbbf24; font-size: 10px; flex-shrink: 0; }
+
+  /* ─── Footer ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 0; text-align: center;
+    font-size: 11px; color: #334155; letter-spacing: 1px;
+    margin-top: 40px;
+  }
+  footer span { color: #475569; }
+</style>
+</head>
+<body>
+<div class="top-glow"></div>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="badge">⚡ 12-Month Plan &nbsp;·&nbsp; ~9–10 hrs/week</div>
+    <h1>AI Engineer<br>Roadmap</h1>
+    <p class="subtitle">
+      Weekdays: 1.5–2 hrs &nbsp;<span>·</span>&nbsp; Weekends: 3 hrs &nbsp;<span>·</span>&nbsp; Zero to production-ready
+    </p>
+  </header>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('roadmap', this)">📍 Roadmap</button>
+    <button class="tab" onclick="switchTab('schedule', this)">🗓 Schedule</button>
+    <button class="tab" onclick="switchTab('resources', this)">📚 Resources</button>
+  </div>
+
+  <!-- ══════════ ROADMAP PANEL ══════════ -->
+  <div id="panel-roadmap" class="panel active">
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div id="phases-container"></div>
+  </div>
+
+  <!-- ══════════ SCHEDULE PANEL ══════════ -->
+  <div id="panel-schedule" class="panel">
+    <p class="section-label" style="margin-bottom:16px">Typical Week Template</p>
+    <div class="week-grid" id="weekGrid"></div>
+
+    <p class="section-label" style="margin-bottom:16px">Monthly Hour Breakdown</p>
+    <div class="month-grid" id="monthGrid"></div>
+
+    <div class="tips-box">
+      <div class="tips-label">💡 PRO TIPS</div>
+      <div class="tips-grid" id="tipsGrid"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ RESOURCES PANEL ══════════ -->
+  <div id="panel-resources" class="panel">
+    <div id="resourcesContainer"></div>
+    <div class="portfolio-box">
+      <div class="portfolio-label">🏗 PORTFOLIO PROJECTS BY END</div>
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </div>
+  </div>
+
+  <footer>Built for learners &nbsp;·&nbsp; <span>AI Engineer Roadmap 2024–2025</span></footer>
+</div>
+
+<script>
+const PHASES = [
+  {
+    id:1, months:"Months 1–2", title:"Foundations", subtitle:"Math, Python & Dev Tools",
+    color:"#00D4FF", accent:"rgba(0,40,55,0.95)", icon:"⚙️",
+    totalWeekly:"~9 hrs/week",
+    topics:[
+      {name:"Python Fundamentals",detail:"NumPy, Pandas, Matplotlib, OOP"},
+      {name:"Linear Algebra",detail:"Vectors, matrices, eigenvalues"},
+      {name:"Statistics & Probability",detail:"Distributions, Bayes, hypothesis testing"},
+      {name:"Calculus Basics",detail:"Derivatives, chain rule, gradient descent concept"},
+      {name:"Dev Environment",detail:"Git, VS Code, Jupyter, virtual envs"},
+    ],
+    weekday:["Mon: Python exercises (1.5 hr)","Wed: Math (Linear Algebra/Calculus) (1.5 hr)"],
+    weekend:["Sat: Statistics + mini project (3 hr)","Sun: Review + Kaggle intro (3 hr)"],
+    milestone:"Complete 2 Kaggle beginner notebooks",
+    resources:["fast.ai Practical Deep Learning","Khan Academy (Math)","CS50P (Python)"],
+  },
+  {
+    id:2, months:"Months 3–4", title:"Machine Learning", subtitle:"Classical ML & Model Building",
+    color:"#A78BFA", accent:"rgba(28,0,55,0.95)", icon:"🤖",
+    totalWeekly:"~9 hrs/week",
+    topics:[
+      {name:"Supervised Learning",detail:"Linear/Logistic regression, SVMs, Decision Trees"},
+      {name:"Unsupervised Learning",detail:"K-Means, PCA, DBSCAN"},
+      {name:"Model Evaluation",detail:"Cross-validation, precision/recall, ROC, AUC"},
+      {name:"Scikit-learn",detail:"Pipelines, preprocessing, GridSearchCV"},
+      {name:"Feature Engineering",detail:"Encoding, scaling, imputation, selection"},
+    ],
+    weekday:["Tue: New ML concept + implementation (1.5 hr)","Thu: Scikit-learn practice (1.5 hr)"],
+    weekend:["Sat: End-to-end ML project (3 hr)","Sun: Model tuning + write-up (3 hr)"],
+    milestone:"Build & deploy a classification model on Streamlit",
+    resources:["Hands-On ML (Géron)","Andrew Ng ML Specialization","Kaggle courses"],
+  },
+  {
+    id:3, months:"Months 5–6", title:"Deep Learning", subtitle:"Neural Networks & Frameworks",
+    color:"#FB923C", accent:"rgba(45,12,0,0.95)", icon:"🧠",
+    totalWeekly:"~10 hrs/week",
+    topics:[
+      {name:"Neural Network Fundamentals",detail:"Perceptrons, backprop, activations"},
+      {name:"PyTorch / TensorFlow",detail:"Tensors, autograd, custom training loops"},
+      {name:"CNNs",detail:"Image classification, transfer learning (ResNet, EfficientNet)"},
+      {name:"RNNs & LSTMs",detail:"Sequence modeling, text classification"},
+      {name:"Regularization & Optimization",detail:"Dropout, BatchNorm, Adam, LR schedulers"},
+    ],
+    weekday:["Mon: Theory + paper reading (2 hr)","Wed: PyTorch implementation (2 hr)"],
+    weekend:["Sat: CNN/RNN project (3 hr)","Sun: Experiment tracking (WandB/MLflow) (3 hr)"],
+    milestone:"Train a custom image classifier with >90% accuracy",
+    resources:["Deep Learning with PyTorch","fast.ai Part 1","d2l.ai"],
+  },
+  {
+    id:4, months:"Months 7–8", title:"NLP & Transformers", subtitle:"LLMs, Embeddings & Fine-tuning",
+    color:"#34D399", accent:"rgba(0,36,22,0.95)", icon:"✨",
+    totalWeekly:"~10 hrs/week",
+    topics:[
+      {name:"NLP Pipeline",detail:"Tokenization, stemming, TF-IDF, word2vec"},
+      {name:"Transformer Architecture",detail:"Attention, BERT, GPT internals"},
+      {name:"HuggingFace",detail:"Datasets, Tokenizers, Trainer API"},
+      {name:"Fine-tuning LLMs",detail:"LoRA, QLoRA, PEFT methods"},
+      {name:"RAG Systems",detail:"Embeddings, vector DBs (Chroma, Pinecone), LangChain"},
+    ],
+    weekday:["Tue: Transformer theory + Attention paper (2 hr)","Thu: HuggingFace hands-on (2 hr)"],
+    weekend:["Sat: Fine-tune a model on custom dataset (3 hr)","Sun: Build RAG chatbot (3 hr)"],
+    milestone:"Build a domain-specific Q&A chatbot using RAG",
+    resources:["'Attention Is All You Need' paper","HuggingFace NLP Course","LangChain docs"],
+  },
+  {
+    id:5, months:"Months 9–10", title:"MLOps & Production", subtitle:"Deployment, Monitoring & Scale",
+    color:"#F472B6", accent:"rgba(45,0,24,0.95)", icon:"🚀",
+    totalWeekly:"~10 hrs/week",
+    topics:[
+      {name:"Model Serving",detail:"FastAPI, Flask, TorchServe, ONNX"},
+      {name:"Containerization",detail:"Docker, Docker Compose, container registries"},
+      {name:"Cloud Platforms",detail:"AWS SageMaker / GCP Vertex AI basics"},
+      {name:"CI/CD for ML",detail:"GitHub Actions, DVC, MLflow tracking"},
+      {name:"Monitoring & Drift",detail:"Data drift, model performance alerts, logging"},
+    ],
+    weekday:["Mon: Docker + FastAPI (2 hr)","Wed: Cloud deployment practice (2 hr)"],
+    weekend:["Sat: Full MLOps pipeline project (3 hr)","Sun: Monitoring dashboard setup (3 hr)"],
+    milestone:"Deploy an end-to-end ML pipeline on cloud with CI/CD",
+    resources:["Made With ML (mlops)","Full Stack Deep Learning","AWS Free Tier"],
+  },
+  {
+    id:6, months:"Months 11–12", title:"Capstone & Job Prep", subtitle:"Portfolio, System Design & Interviews",
+    color:"#FBBF24", accent:"rgba(40,22,0,0.95)", icon:"🏆",
+    totalWeekly:"~10 hrs/week",
+    topics:[
+      {name:"Capstone Project",detail:"End-to-end AI product (problem → deploy → monitor)"},
+      {name:"System Design for ML",detail:"Recommender, search, ranking system design"},
+      {name:"LeetCode + DSA",detail:"Arrays, trees, DP — 2 problems/day"},
+      {name:"ML Interview Prep",detail:"Behavioral, ML concepts, case studies"},
+      {name:"Portfolio & Networking",detail:"GitHub, LinkedIn, blog posts, open source"},
+    ],
+    weekday:["Tue: LeetCode + DSA (2 hr)","Thu: Capstone development (2 hr)"],
+    weekend:["Sat: Capstone + system design mock (3 hr)","Sun: Mock interviews + LinkedIn (3 hr)"],
+    milestone:"Land first AI Engineer interview with complete portfolio",
+    resources:["Educative.io (System Design)","Pramp (mock interviews)","GitHub portfolio"],
+  },
+];
+
+const WEEK = [
+  {day:"Mon",type:"weekday",focus:"Theory / Core Concept",hrs:"1.5–2 hr",color:"#00D4FF"},
+  {day:"Tue",type:"weekday",focus:"Implementation / Coding",hrs:"1.5–2 hr",color:"#A78BFA"},
+  {day:"Wed",type:"weekday",focus:"Practice / Tools",hrs:"1.5–2 hr",color:"#FB923C"},
+  {day:"Thu",type:"weekday",focus:"Review / Debugging",hrs:"1.5–2 hr",color:"#34D399"},
+  {day:"Fri",type:"rest",focus:"Rest / Light Reading",hrs:"Optional",color:"#6B7280"},
+  {day:"Sat",type:"weekend",focus:"Deep Work / Build",hrs:"3 hr",color:"#F472B6"},
+  {day:"Sun",type:"weekend",focus:"Review + Mini Project",hrs:"3 hr",color:"#FBBF24"},
+];
+
+const MONTHS = [
+  {range:"Months 1–2",wkd:"~12 hrs",wke:"~24 hrs",total:"~36 hrs/mo",note:"Building base"},
+  {range:"Months 3–4",wkd:"~12 hrs",wke:"~24 hrs",total:"~36 hrs/mo",note:"ML core"},
+  {range:"Months 5–6",wkd:"~16 hrs",wke:"~24 hrs",total:"~40 hrs/mo",note:"Deep Learning"},
+  {range:"Months 7–8",wkd:"~16 hrs",wke:"~24 hrs",total:"~40 hrs/mo",note:"LLMs & NLP"},
+  {range:"Months 9–10",wkd:"~16 hrs",wke:"~24 hrs",total:"~40 hrs/mo",note:"MLOps"},
+  {range:"Months 11–12",wkd:"~16 hrs",wke:"~24 hrs",total:"~40 hrs/mo",note:"Job Ready"},
+];
+
+const TIPS = [
+  "Consistency beats intensity — 9 hrs/week every week wins",
+  "Track progress weekly — use a simple Notion or paper log",
+  "Build in public — tweet/blog every milestone",
+  "Don't skip weekends — they're your deep work blocks",
+  "Join communities: r/MachineLearning, HuggingFace Discord",
+  "Replace Friday optional time with resume/portfolio polish",
+];
+
+const PORTFOLIO = [
+  "Kaggle competition notebook (Top 30%)",
+  "End-to-end ML app on Streamlit",
+  "Custom image classifier (CNN)",
+  "Domain-specific RAG chatbot",
+  "Deployed ML pipeline on AWS/GCP",
+  "Capstone AI product (production-ready)",
+];
+
+// ── Build Progress Bar ──
+const bar = document.getElementById('progressBar');
+PHASES.forEach(p => {
+  const seg = document.createElement('div');
+  seg.className = 'prog-seg';
+  seg.id = `seg-${p.id}`;
+  bar.appendChild(seg);
+});
+
+// ── Build Phases ──
+const container = document.getElementById('phases-container');
+PHASES.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'phase-card';
+  card.id = `card-${p.id}`;
+
+  const topicsHtml = p.topics.map(t => `
+    <div class="topic-item">
+      <div class="topic-dot" style="background:${p.color}"></div>
+      <div>
+        <div class="topic-name">${t.name}</div>
+        <div class="topic-detail">${t.detail}</div>
+      </div>
+    </div>`).join('');
+
+  const wdHtml = p.weekday.map(s => `
+    <div class="sched-pill" style="background:${p.color}12;border:1px solid ${p.color}25">${s}</div>`).join('');
+  const weHtml = p.weekend.map(s => `
+    <div class="sched-pill" style="background:${p.color}18;border:1px solid ${p.color}35">${s}</div>`).join('');
+
+  card.innerHTML = `
+    <div class="phase-header" onclick="togglePhase(${p.id})">
+      <div class="phase-icon" style="background:${p.color}18;border:1px solid ${p.color}35">${p.icon}</div>
+      <div class="phase-meta">
+        <div>
+          <span class="phase-tag" style="background:${p.color}14;color:${p.color};border:1px solid ${p.color}30">${p.months.toUpperCase()}</span>
+          <span style="font-size:10px;color:#475569;margin-left:8px">${p.totalWeekly}</span>
+        </div>
+        <div style="margin-top:4px">
+          <span class="phase-title">${p.title}</span>
+          <span class="phase-sub">${p.subtitle}</span>
+        </div>
+      </div>
+      <div class="phase-chevron" id="chev-${p.id}" style="color:${p.color};border-color:${p.color}40">▾</div>
+    </div>
+    <div class="phase-body">
+      <div class="phase-grid">
+        <div>
+          <div class="section-label">Topics to Cover</div>
+          ${topicsHtml}
+        </div>
+        <div>
+          <div class="section-label">Weekly Schedule</div>
+          <div class="sched-sublabel" style="color:${p.color}">WEEKDAYS</div>
+          ${wdHtml}
+          <div class="sched-sublabel" style="color:${p.color}">WEEKENDS</div>
+          ${weHtml}
+          <div class="milestone-box" style="background:${p.color}10;border:1px solid ${p.color}35;margin-top:12px">
+            <div class="milestone-label" style="color:${p.color}">🎯 MILESTONE</div>
+            <div class="milestone-text">${p.milestone}</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  container.appendChild(card);
+});
+
+// ── Build Weekly ──
+const wg = document.getElementById('weekGrid');
+WEEK.forEach(d => {
+  const isRest = d.type === 'rest';
+  const card = document.createElement('div');
+  card.className = 'day-card';
+  if (!isRest) card.style.borderColor = d.color + '35';
+  if (!isRest && d.type === 'weekend') card.style.background = d.color + '10';
+  card.innerHTML = `
+    <div class="day-name" style="color:${isRest ? '#475569' : d.color}">${d.day}</div>
+    <div class="day-focus">${d.focus}</div>
+    <div class="day-hrs" style="background:${isRest ? 'transparent' : d.color+'18'};color:${isRest ? '#374151' : d.color}">${d.hrs}</div>`;
+  wg.appendChild(card);
+});
+
+// ── Build Months ──
+const mg = document.getElementById('monthGrid');
+MONTHS.forEach(m => {
+  const card = document.createElement('div');
+  card.className = 'month-card';
+  card.innerHTML = `
+    <div class="month-title">${m.range}</div>
+    <div class="month-row"><span class="k">Weekdays</span><span class="v">${m.wkd}</span></div>
+    <div class="month-row"><span class="k">Weekends</span><span class="v">${m.wke}</span></div>
+    <div class="month-divider">
+      <span class="month-total">${m.total}</span>
+      <span class="month-tag">${m.note}</span>
+    </div>`;
+  mg.appendChild(card);
+});
+
+// ── Build Tips ──
+const tg = document.getElementById('tipsGrid');
+TIPS.forEach(t => {
+  const item = document.createElement('div');
+  item.className = 'tip-item';
+  item.innerHTML = `<span class="tip-arrow">→</span><span>${t}</span>`;
+  tg.appendChild(item);
+});
+
+// ── Build Resources ──
+const rc = document.getElementById('resourcesContainer');
+PHASES.forEach(p => {
+  const div = document.createElement('div');
+  div.className = 'res-phase';
+  const pillsHtml = p.resources.map(r => `
+    <div class="res-pill" style="background:${p.color}08;border:1px solid ${p.color}22">${r}</div>`).join('');
+  div.innerHTML = `
+    <div class="res-phase-title">
+      <span>${p.icon}</span>
+      <span style="color:${p.color}">${p.months} — ${p.title}</span>
+    </div>
+    <div class="res-grid">${pillsHtml}</div>`;
+  rc.appendChild(div);
+});
+
+// ── Build Portfolio ──
+const pg = document.getElementById('portfolioGrid');
+PORTFOLIO.forEach(p => {
+  const item = document.createElement('div');
+  item.className = 'portfolio-item';
+  item.innerHTML = `<span class="portfolio-diamond">◆</span><span>${p}</span>`;
+  pg.appendChild(item);
+});
+
+// ── Interactions ──
+let openPhase = null;
+
+function togglePhase(id) {
+  const card = document.getElementById(`card-${id}`);
+  const p = PHASES.find(x => x.id === id);
+  const seg = document.getElementById(`seg-${id}`);
+
+  if (openPhase === id) {
+    card.classList.remove('open');
+    card.style.borderColor = '';
+    card.style.boxShadow = '';
+    card.style.background = '';
+    seg.style.background = 'rgba(255,255,255,0.06)';
+    openPhase = null;
+  } else {
+    // Close previous
+    if (openPhase) {
+      const prev = PHASES.find(x => x.id === openPhase);
+      const pc = document.getElementById(`card-${openPhase}`);
+      pc.classList.remove('open');
+      pc.style.borderColor = '';
+      pc.style.boxShadow = '';
+      pc.style.background = '';
+      document.getElementById(`seg-${openPhase}`).style.background = 'rgba(255,255,255,0.06)';
+    }
+    card.classList.add('open');
+    card.style.borderColor = p.color + '55';
+    card.style.boxShadow = `0 0 40px ${p.color}12`;
+    card.style.background = `linear-gradient(135deg, ${p.accent} 0%, #0c0f1a 100%)`;
+    seg.style.background = p.color;
+    openPhase = id;
+  }
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(`panel-${id}`).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
